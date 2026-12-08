@@ -1,6 +1,6 @@
 ---
 title: "Judge, send back, or think harder? Testing decision models inside a coding agent"
-date: 2026-12-08
+date: 2026-12-05
 authors: ["Felix Wang"]
 summary: "I put two decision models, Jev and OpenAI Decisions, at two points in a coding agent's loop: when it says it's done, and before each coding-model call. At submission, a blind \"keep working\" was the only gain that replicated, and during coding no low/high thinking switch, by a rule or a decision model, beat fixed medium thinking."
 tags: ["agent-harness", "verification", "evaluation", "reasoning"]
@@ -127,8 +127,8 @@ noise, and letting the decision model pick the check was no better than a fixed 
 | B, judge the evidence | 0.700 | 0.675 |
 | C, rule picks a check, then judge | 0.650 | 0.675 |
 | D, model picks the check, then judge | 0.675 | 0.650 |
-| *For comparison:* A, accept | 0.650 | |
-| *For comparison:* R, reject once | **0.725** | |
+
+For comparison, the two policies that use no decision model: A (accept) solved 0.650 and R (reject once) **0.725**.
 
 D − C was +0.025 with Jev and −0.025 with OpenAI Decisions, both with p = 1.0. The best judge, Jev on the evidence,
 was +0.05 over A (2 tasks up, none down, p = 0.5). Reject-once did best, at about twice A's cost per run (15 cents
@@ -182,6 +182,19 @@ FR − R = −0.075 (p = 0.5).
   format.
 - **Acting on that feedback did the harm.** RK and R2 each broke 2 correct patches. The fresh restart fixed nothing,
   while continuing in context (R) fixed 3.
+
+**Next to the paper.** *Rethinking Verification* reports that independent critics gained 3.9 to 6.6 points on
+SWE-bench Verified at 1.00 to 1.04 times baseline cost. K copies its task-first design with the agent's changes as
+context, the +6.6 row, which averages seven coding models whose gains ranged from 0 to +17.2 points. Here K gained
+2.5 points at about 1.9 times the unmodified agent's cost (11.7 cents against 6.2). That's a smaller gain at a much
+higher cost, but it isn't evidence against the paper: K's interval, 0 to +7.5 points, covers the paper's range, and
+K was adapted to this setup in ways that matter:
+- **The critic was the coder's own model.** The paper used one separate, low-cost model as the critic for all seven
+  coders. Here GPT-5.4 mini reviewed its own work, and each review cost about 5 cents, 0.8 times a whole unmodified
+  run. That is most of the cost gap.
+- **A different harness and review setup.** K reviewed mini-SWE-agent's first submission once, in a throwaway clone
+  of the patch rather than the live sandbox, with a 40-step cap.
+- **A smaller sample.** One coding model on 20 tasks × 2 runs, against seven coders on about 29 tasks × 3 trials.
 
 ## The one thing that replicated: "keep working"
 
@@ -300,8 +313,9 @@ fresh tasks answer a different question, and no second repair model was tested.
   with pinned versions, raw ledgers, analysis and figure scripts. Its README separates reproducing every number from
   saved data from rerunning the paid experiments, and the
   [report](https://github.com/FelixYifeiWang/cs2680-final-project/blob/main/REPORT.md) has every table.
-- **Demo:** `demo/walkthrough.html` in the repository, a two-minute animated walkthrough of both decision points and
-  their results that runs offline, with a recording in [walkthrough.mp4](https://github.com/FelixYifeiWang/cs2680-final-project/blob/main/demo/walkthrough.mp4).
+- **Demo:** a two-minute animated walkthrough of both decision points and their results. GitHub shows
+  `demo/walkthrough.html` only as source, so clone the repository and open that file in a browser; it runs offline.
+  The recording is [walkthrough.mp4](https://github.com/FelixYifeiWang/cs2680-final-project/blob/main/demo/walkthrough.mp4).
 
 ## Reflections
 
