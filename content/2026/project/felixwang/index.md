@@ -171,8 +171,8 @@ Then everything was frozen and run on 20 fresh tasks × 2 runs (eval2):
 | RK, reject once, critic feedback if it objects | 0.675 | $0.180 |
 | K0, E2, FR | 0.675 each | $0.117–0.128 |
 
-None of the three pre-registered contrasts was significant: K − A = +0.025 (p = 1.0), RK − R = −0.075 (p = 0.25),
-FR − R = −0.075 (p = 0.5).
+None of the three pre-registered contrasts was significant: K − A = +0.025 (95% CI [0, +0.075], p = 1.0),
+RK − R = −0.075 (p = 0.25), FR − R = −0.075 (p = 0.5).
 
 - **The critic's selectivity didn't replicate.** On fresh tasks it objected to 1 of 13 wrong first submissions and
   4 of 27 correct ones, with demands the issue never made: colons in URL passwords, uint64 edge cases, field-name
@@ -187,8 +187,8 @@ FR − R = −0.075 (p = 0.5).
 SWE-bench Verified at 1.00 to 1.04 times baseline cost. K copies its task-first design with the agent's changes as
 context, the +6.6 row, which averages seven coding models whose gains ranged from 0 to +17.2 points. Here K gained
 2.5 points at about 1.9 times the unmodified agent's cost (11.7 cents against 6.2). That's a smaller gain at a much
-higher cost, but it isn't evidence against the paper: K's interval, 0 to +7.5 points, covers the paper's range, and
-K was adapted to this setup in ways that matter:
+higher cost, but it isn't evidence against the paper: K's interval, 0 to +7.5 points, is consistent with both no gain
+and the paper's gain, and K was adapted to this setup in ways that matter:
 - **The critic was the coder's own model.** The paper used one separate, low-cost model as the critic for all seven
   coders. Here GPT-5.4 mini reviewed its own work, and each review cost about 5 cents, 0.8 times a whole unmodified
   run. That is most of the cost gap.
